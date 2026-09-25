@@ -27,7 +27,7 @@ Automated browser testing often fails not because the application logic is broke
 | **Format & Currency** | `$T.format` | Universal currency parser (`(€1,249.50)`, `1.249,50- EUR`), Excel pattern masks (`€#.##0,00`), and invisible space normalization. |
 | **Framework-Safe Typing** | `$T.type` | React/Vue `_valueTracker` bypass, full synthetic event lifecycle dispatch, typing cadence jitter, and standard input masks. |
 | **Linear Character Diff** | `$T.diff` | Sub-300-byte character walk divergence scanner pinpointing the exact first index of mismatch with localized context snippet. |
-| **Visual Error Forensics** | `$T.visual` | Two-mode non-destructive highlighting (hidden mirror div for inputs, native Range for text), glowing neon outline, floating HUD, and SPA cleanup. |
+| **Visual Error Forensics** | `$T.visual` | Multi-cell calculus operand highlighting, character diff HUD, auto-cropping, and non-destructive overlay engine. Includes live interactive demo blotter. |
 | **Interactive DOM Explorer** | `$T.scan` | Smart Scope Resolver with deterministic priority cascade, resilient snippet generator, visual numbered badges, and production kill switch. |
 | **Playwright Matchers** | `$T.matchers` | Native `expect.extend` matchers (`toEqualCurrency`, `toEqualNumber`) with polling retry support and automatic HTML report screenshot attachment. |
 | **High-Concurrency Load Engine** | `AventineLoadEngine.py` | Free, multi-threaded load testing engine with microsecond DNS/TLS/TTFB breakdown and dynamic auto-correlation. |
