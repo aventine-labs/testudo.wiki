@@ -1,13 +1,15 @@
-# 🛡️ Welcome to the Unified Testudo™ Wiki (`Testudo-JS` & `Testudo-JMX`)
+# 🛡️ Testudo™ Official Unified Wiki & Documentation (`Testudo-JS` & `Testudo-JMX`)
 
-Welcome to the official technical wiki for the **Testudo™ Testing Suite** by Aventine Labs LLC. Named after the ancient Roman defensive shield formation, Testudo unifies two open-source verification engines under the Apache 2.0 License:
+Welcome to the unified technical documentation hub for the **Testudo™ Testing Suite** by Aventine Labs LLC. This wiki covers **both** open-source pillars of the Testudo ecosystem in one place:
 
-1. **Shield 1: Testudo-JS™ (`@aventine/testudo` v0.2.3)** - Zero-dependency in-browser DOM exploration, single-click uniqueness guarantees, framework-safe typing (`_valueTracker` bypass), multi-cell financial calculus, and visual error forensics for Playwright, Puppeteer, and synthetic transaction monitors.
+1. **Shield 1: Testudo-JS™ (`@aventine/testudo` v0.2.3)** - Zero-dependency in-browser DOM exploration, single-click uniqueness guarantees, framework-safe typing (`_valueTracker` bypass), multi-cell financial calculus, and visual error forensics for Playwright, Puppeteer, and synthetic monitors.
 2. **Shield 2: Testudo-JMX™ (`@aventine/testudo-jmx` v1.0.0)** - Single-binary native Go execution engine, 60 FPS Web Flight Deck (`localhost:3014`), and RegexForge™ WASM auto-correlation enclave for Apache JMeter (`.jmx`) workloads.
 
 ---
 
-## 📸 Visual Screengrab Gallery (Testudo-JS & Testudo-JMX)
+## 📸 Visual Screengrab Gallery (Quick Access)
+
+All product screengrabs are embedded directly below and in their respective technical guides so you never have to hunt through the repository tree.
 
 ### A. Testudo-JS (`@aventine/testudo`) Visual Forensics & DOM Explorer
 
@@ -45,64 +47,69 @@ Welcome to the official technical wiki for the **Testudo™ Testing Suite** by A
 
 ---
 
-## ⚡ Quickstarts
+## 📚 Part I: Testudo-JS™ (`@aventine/testudo`) Documentation Index
 
-### 1. Testudo-JS (`@aventine/testudo`) Quickstart
-
-```bash
-npm install @aventine/testudo
-```
-
-```typescript
-import { test as base, expect } from '@playwright/test';
-import { testudoFixture } from '@aventine/testudo/playwright';
-import { testudoMatchers } from '@aventine/testudo/matchers';
-
-expect.extend(testudoMatchers);
-export const test = base.extend(testudoFixture);
-
-test('validate checkout invoice, select dropdown, and single-click', async ({ page, $T }) => {
-  await page.goto('https://app.example.com/checkout');
-  await $T('#phone').type('5551234567', { mask: 'phone' });
-  await $T('#asset-filter').select('structured-credit');
-  await $T('#btn-recalc').click();
-  await expect(page.locator('#balance')).toEqualCurrency('$1,250.00', { tolerance: 0.01 });
-});
-```
-
-### 2. Testudo-JMX (`@aventine/testudo-jmx`) Quickstart
-
-```bash
-# Run any unmodified Apache JMeter (.jmx) plan natively without Java
-npx @aventine/testudo-jmx -n -t scenario.jmx -l results.jtl -e -o ./report
-
-# Launch the 60 FPS Web Flight Deck GUI on http://localhost:3014
-npx @aventine/testudo-jmx -gui
-```
+1. **[Architecture & Engineering Philosophy](./Architecture-and-Philosophy.md)**
+   * Zero Runtime Dependencies (`dependencies: {}`, `< 5 KB` core gzip)
+   * Two-Mode Non-Destructive DOM Highlighting (Input Mirror vs Text Range)
+   * Zero Outbound Telemetry & Production Guard Kill Switch
+2. **[Visual Error Forensics, Multi-Cell Calculus & HUD](./Visual-Forensics-and-HUD.md)**
+   * 100% XSS-Safe DOM Node Construction (`textContent`) & Strict Color Allowlist
+   * Non-Colliding Operand Color Mapping (`[A]` Cyan, `[B]` Amber, `[C]` Purple, `[D]` Emerald, Target Crimson)
+   * Automated Bounding-Box Union Cropping (`computeBoundingUnion`)
+3. **[Interactive DOM Explorer & Smart Scoping (`$T.scan` & `$T.explore`)](./DOM-Explorer-and-Smart-Scoping.md)**
+   * In-Browser Numbered Blue Badges (`[1]`, `[2]`, `[3]`) with 1-Click Snippet Copy
+   * Deterministic 8-Tier Priority Cascade (Stop-at-Highest-Match Invariant)
+   * 100% Standards-Compliant CSS Selector Generation & Element-Appropriate Actions (`.type()`, `.select()`, `.click()`)
+4. **[Framework-Safe Typing, Select & Single-Click Engine (`$T.type`)](./Framework-Safe-Typing.md)**
+   * React/Vue `_valueTracker` Prototype Setter Bypass
+   * Single Native Click Invariant (Zero Duplicate Pointer/Mouse Synthesis)
+   * Built-In Input Masks (`phone`, `creditCard`, `ssn`, `date`, `currency`, `zip`)
+5. **[Financial Math Engine (`$T.math`)](./Financial-Math-Engine.md)**
+   * IEEE-754 Epsilon Equality, Relative Tolerance (`isCloseTo`), Half-Up Rounding, and SLA Percentiles (p50-p99)
+6. **[Format & Universal Currency Parser (`$T.format`)](./Format-and-Currency-Parser.md)**
+   * European Comma Formats (`1.249,50 €`), SAP Trailing Minuses (`1.249,50- EUR`), Accounting Parens (`($1,249.50)`), and NBSP Normalization
+7. **[Linear Character Diff (`$T.diff`)](./Linear-Character-Diff.md)**
+   * Sub-300-Byte Character Walk Divergence Scanner with Unicode Surrogate Pair Safety
+8. **[Playwright Integration, In-Page Bridge & Matchers](./Playwright-Integration-and-Matchers.md)**
+   * `createPlaywrightTestudo(page, testInfo)` & `ensureInPageBridge(page)` via `page.evaluate()`
+   * `expect.extend(testudoMatchers)` (`toEqualCurrency`, `toEqualNumber`) with Polling Retry Safety
+9. **[Standalone Browser & Synthetic Monitors](./Standalone-Browser-and-Synthetics.md)**
+   * CDN Drop-In (`standalone.js`), DevTools Console Exploration, and Strict Selector Uniqueness Guard
+10. **[Python High-Concurrency Load Engine (`AventineLoadEngine.py`)](./Load-Testing-Engine.md)**
+    * Multi-Threaded Protocol Runner with Microsecond DNS/TLS/TTFB Breakdown
 
 ---
 
-## 📚 Unified Documentation Index
+## 🚀 Part II: Testudo-JMX™ (`@aventine/testudo-jmx`) Documentation Index
 
-### Part I: Testudo-JS (`@aventine/testudo`)
-* [Architecture & Philosophy](Architecture-and-Philosophy)
-* [Visual Forensics & HUD](Visual-Forensics-and-HUD)
-* [DOM Explorer & Smart Scoping](DOM-Explorer-and-Smart-Scoping)
-* [Framework-Safe Typing](Framework-Safe-Typing)
-* [Financial Math Engine](Financial-Math-Engine)
-* [Format & Currency Parser](Format-and-Currency-Parser)
-* [Linear Character Diff](Linear-Character-Diff)
-* [Playwright Integration & Matchers](Playwright-Integration-and-Matchers)
-* [Standalone Browser & Synthetics](Standalone-Browser-and-Synthetics)
-* [High-Concurrency Load Testing Engine](Load-Testing-Engine)
+1. **[01. What Testudo-JMX Does](./01_WHAT_IT_DOES.md)**
+   * Drop-in JMeter CLI Parity (`-n -t scenario.jmx -l results.jtl -e -o ./report`)
+   * 60 FPS Web Flight Deck GUI (`localhost:3014`) & Bundled RegexForge™ WASM Auto-Correlator
+   * Headless Worker Daemon & Off-TCP UDP Telemetry
+2. **[02. Why Testudo-JMX Does It](./02_WHY_IT_DOES_IT.md)**
+   * Eliminating the JVM Garbage Collection Tax (Stop-the-World p99 distortion)
+   * Concurrency Density & Memory Footprint (`22.4 MB` RSS vs JMeter `740.7 MB` RSS)
+   * Deterministic Linear-Time RE2 vs Catastrophic Backtracking (ReDoS)
+3. **[03. How To Do It (User & Operational Guides)](./03_HOW_TO_DO_IT.md)**
+   * Instant Execution via `npx @aventine/testudo-jmx` & Programmatic TypeScript/Node.js API
+   * Interactive Concurrency Steering (`[ 0.5x ]`, `[ 2x Double ]`, `[ 5x ]`, `[ 10x ]`)
+   * Prometheus, InfluxDB, and Multi-Node Worker Deployment
+4. **[04. RegexForge™ Auto-Correlation & Enterprise Recipes](./04_REGEXFORGE_RECIPES.md)**
+   * 23 Supported Enterprise Framework Recipes (ASP.NET, Magento, Laravel, Rails, Django, OAuth2)
+5. **[05. Migration Guide: From Apache JMeter to Testudo-JMX](./05_MIGRATION_GUIDE.md)**
+   * 1-Click Drop-In Execution of Unmodified `.jmx` Files & CI/CD Pipeline Migration
+6. **[06. Engineering Advisory: Running 50,000 VUs from a Laptop](./06_RUNNING_50K_VUS_FROM_A_LAPTOP.md)**
+   * Single-Node vs Distributed Multi-Cloud Testing, NAT Table Exhaustion & Kernel Socket Tuning
+7. **[07. Head-to-Head JMeter Benchmark Report & Visualizations](./07_HEAD_TO_HEAD_JMETER_BENCHMARK.md)**
+   * Empirical 10-Tier Concurrency Ladder on Magento 2 Storefront (VU 2 to VU 50) & Gunther USL Analysis
+8. **[08. Plugin Architecture Specification](./08_PLUGIN_ARCHITECTURE_SPECIFICATION.md)**
+   * Extensible Protocol Samplers, Custom Assertions, and Telemetry Sinks
+9. **[09. Testudo Scudo Architecture Specification](./09_TESTUDO_SCUDO_ARCHITECTURE_SPECIFICATION.md)**
+   * Defensive Load Shielding & Coordinated Fault Injection
 
-### Part II: Testudo-JMX (`@aventine/testudo-jmx`)
-* [01. What Testudo-JMX Does](01_WHAT_IT_DOES)
-* [02. Why Testudo-JMX Does It](02_WHY_IT_DOES_IT)
-* [03. How To Do It (CLI, API & Flight Deck)](03_HOW_TO_DO_IT)
-* [04. RegexForge Auto-Correlation Recipes](04_REGEXFORGE_RECIPES)
-* [05. JMeter to Testudo-JMX Migration Guide](05_MIGRATION_GUIDE)
-* [06. Running 50,000 VUs from a Laptop](06_RUNNING_50K_VUS_FROM_A_LAPTOP)
-* [07. Head-to-Head JMeter Benchmark Report](07_HEAD_TO_HEAD_JMETER_BENCHMARK)
-* [08. Plugin Architecture Specification](08_PLUGIN_ARCHITECTURE_SPECIFICATION)
-* [09. Testudo Scudo Architecture Specification](09_TESTUDO_SCUDO_ARCHITECTURE_SPECIFICATION)
+---
+
+## 📄 Printable Enterprise Manual (PDF)
+
+* [docs/Testudo_JMX_Enterprise_Manual.pdf](../Testudo_JMX_Enterprise_Manual.pdf)
