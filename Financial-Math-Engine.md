@@ -22,6 +22,7 @@ math.eq(10.0000001, 10.0000002, 1e-6); // => true
 ```
 
 ### Signature
+
 ```typescript
 function eq(a: number, b: number, epsilon: number = Number.EPSILON * 10): boolean;
 ```
@@ -38,13 +39,14 @@ When testing checkout flows, tax calculations, currency conversions, and billing
 import { math } from '@aventine/testudo';
 
 // Check if balance matches expected within 1 penny
-math.isCloseTo(1249.99, 1250.00, 0.01); // => true
+math.isCloseTo(1249.99, 1250.0, 0.01); // => true
 
 // Negative zero (-0 vs 0) handling
 math.isCloseTo(-0, 0, 0.0001); // => true
 ```
 
 ### Signature
+
 ```typescript
 function isCloseTo(a: number, b: number, tolerance: number = 0.01): boolean;
 ```
@@ -75,8 +77,13 @@ math.round(2.551, 2, 'CEIL'); // => 2.56
 ```
 
 ### Signature
+
 ```typescript
-function round(value: number, decimals: number = 2, mode: 'HALF_UP' | 'HALF_EVEN' | 'FLOOR' | 'CEIL' = 'HALF_UP'): number;
+function round(
+  value: number,
+  decimals: number = 2,
+  mode: 'HALF_UP' | 'HALF_EVEN' | 'FLOOR' | 'CEIL' = 'HALF_UP'
+): number;
 ```
 
 ---
@@ -90,12 +97,13 @@ import { math } from '@aventine/testudo';
 
 const latencies = [45, 52, 55, 60, 68, 72, 85, 95, 120, 250, 480];
 
-// Compute p95 latency
-const p95 = math.percentile(latencies, 95); // => 480
+// Compute p95 latency (weighted linear interpolation between index 9 [250] and index 10 [480])
+const p95 = math.percentile(latencies, 95); // => 365
 const p50 = math.percentile(latencies, 50); // => 72
 ```
 
 ### Signature
+
 ```typescript
 function percentile(values: number[], p: number): number;
 ```
@@ -113,6 +121,6 @@ import { math } from '@aventine/testudo';
 const memorySamples = [100, 110, 125, 145, 170];
 const growthRate = math.rateOfChange(memorySamples, 1.0); // => [10, 15, 20, 25]
 
-// Moving average smoothing (sliding window of 3)
-const smoothed = math.movingAverage([10, 12, 14, 16, 18], 3); // => [12, 14, 16]
+// Moving average smoothing (sliding window of 3 across all points)
+const smoothed = math.movingAverage([10, 12, 14, 16, 18], 3); // => [10, 11, 12, 14, 16]
 ```

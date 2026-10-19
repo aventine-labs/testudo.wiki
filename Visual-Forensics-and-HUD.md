@@ -1,14 +1,14 @@
 # Visual Error Forensics & HUD (`$T.visual`)
 
-When automated tests fail on headless CI, screenshots frequently capture a generic webpage without showing which specific element failed or why. 
+When automated tests fail on headless CI, screenshots frequently capture a generic webpage without showing which specific element failed or why.
 
-The Testudo Visual Forensics Engine highlights the failing element in glowing neon red, centers the viewport, and renders a floating character-diff HUD. Crucially, it does this **without mutating the component DOM**, preventing React hydration crashes.
+The Testudo Visual Forensics Engine highlights the failing element in glowing neon red, centers the viewport, and renders a floating character-diff HUD. Crucially, it does this **without mutating the component DOM** (preventing React hydration crashes) and builds all HUD and Calculus Zoom Card elements strictly via `document.createElement(...)` and `.textContent = ...` (**zero `innerHTML`**, preventing DOM-based XSS if untrusted text is asserted).
 
 ---
 
-## 1. Two-Mode Non-Destructive Highlighting
+## 1. Two-Mode Non-Destructive Highlighting & XSS-Safe HUD
 
-Injecting `<mark>` tags or modifying `innerHTML` inside reactive frameworks destroys component state and crashes hydration. Testudo uses two non-destructive modes:
+Injecting `<mark>` tags or modifying `innerHTML` inside reactive frameworks destroys component state and crashes hydration. Testudo uses two non-destructive modes and strict color sanitization (`sanitizeCssColor` allowing only validated 3/6/8-digit hex codes or safe named colors):
 
 ### Mode A: Input Mode (Inputs & Textareas)
 For `<input>` and `<textarea>` elements:
@@ -22,7 +22,7 @@ For `<input>` and `<textarea>` elements:
 For standard text nodes (`<p>`, `<td>`, `<span>`):
 1. Testudo creates a native `Range` object spanning the exact diverging character index (`range.setStart` and `range.setEnd`).
 2. `range.getBoundingClientRect()` extracts the sub-pixel coordinate box.
-3. An overlay div is rendered over the character box.
+3. An overlay div is rendered over the character box, accompanied by a floating HUD (`[data-testudo-hud="true"]`) built with `textContent` nodes.
 
 ---
 
@@ -55,17 +55,25 @@ If the host element is removed from the DOM during a client-side route transitio
 
 ---
 
-## 4. Glowing Neon Red Outline & Auto-Centering
+## 4. Glowing Neon Red Outline, Step Highlights & Auto-Centering
 
 ```javascript
 import { visual } from '@aventine/testudo';
 
+// Highlight an assertion error with character-level diff HUD
 await visual.highlightError('#submit-button', {
   message: 'Payment Button Not Interactive',
   expected: 'Pay Now ($1,250.00)',
   actual: 'Processing...',
   color: '#EF4444',
   autoScroll: true
+});
+
+// Highlight a numbered workflow step box for guided demos
+await visual.highlightStep('#btn-recalc', {
+  step: 1,
+  label: 'Recalculate Blotter',
+  color: '#38BDF8'
 });
 ```
 
@@ -89,7 +97,9 @@ Testudo highlights each operand with distinct, non-colliding colors so the mathe
 * **Operand [B] Accrued Interest (+)**: Vibrant Amber (`#F59E0B`).
 * **Operand [C] Clearing Fee (-)**: Neon Purple (`#C084FC`).
 * **Operand [D] Withholding Tax (-)**: Emerald Green (`#34D399`).
-* **Target Live Balance**: Pulsing Crimson (`#F43F5E`) with micro-magnified character-by-character diff callout.
+* **Target Live Balance**: Pulsing Crimson (`#F43F5E`) with micro-magnified character-by-character diff callout:
+
+![Testudo Zoomed Character Diff Callout](https://raw.githubusercontent.com/aventine-labs/testudo/main/assets/screenshots/testudo_zoomed_diff_callout.png)
 
 ---
 
@@ -104,9 +114,6 @@ Testudo automatically computes the **bounding box union** of all participating o
 ### How Native JavaScript Cropping Works
 
 You do not need heavy native image processing libraries. Modern JavaScript and Playwright handle this natively:
-
-#### 1. Playwright / Puppeteer Native Clip Box
-Playwright has native coordinate clipping built into `page.screenshot()`:
 
 ```typescript
 // Testudo computes the bounding box union of all equation operands:
@@ -128,52 +135,11 @@ await page.screenshot({
 });
 ```
 
-#### 2. Native In-Browser Canvas (Zero Dependencies)
-In pure browser environments, Testudo uses `OffscreenCanvas` and `createImageBitmap` to crop any bounding box and export a Base64 data URL (`data:image/png;base64,...`) in microseconds.
-
-#### 3. Enterprise Reporting Embedding
-* **GitHub Actions Step Summary**: Embedded directly into `$GITHUB_STEP_SUMMARY` as a razor-sharp Markdown image.
-* **HTML Test Reports**: Attached to the failed assertion step in Playwright, Jest, or Vitest HTML reports.
-* **SIEM / Slack / Splunk Webhooks**: Small enough (< 45 KB) to attach directly to on-call alert cards so engineers can inspect the floating-point drift on mobile without opening a laptop.
-
 ---
 
 ## 7. Live Interactive Demo
 
-The repository contains a standalone, zero-dependency interactive demonstration blotter:
+The repository contains standalone, zero-dependency interactive demonstrations:
 
-* **File Location**: [`demo/fintech_settlement.html`](https://github.com/aventine-labs/testudo/blob/main/demo/fintech_settlement.html)
-* **Direct Inspection**: Clone the repository and double-click `demo/fintech_settlement.html` in any browser (Chrome, Firefox, Safari, Edge).
-* **CLI Launch**:
-```bash
-git clone https://github.com/aventine-labs/testudo.git
-cd testudo
-# Open demo in default browser
-open demo/fintech_settlement.html    # macOS
-xdg-open demo/fintech_settlement.html # Linux
-start demo/fintech_settlement.html    # Windows
-```
-
----
-
-## 8. API Reference
-
-### Signature
-```typescript
-interface VisualErrorOptions {
-  message?: string;
-  expected?: string;
-  actual?: string;
-  color?: string;
-  autoScroll?: boolean;
-}
-
-class TestudoVisual {
-  highlightError(
-    elementOrSelector: string | HTMLElement,
-    options?: VisualErrorOptions
-  ): Promise<{ diff: CharDiffResult | null }>;
-
-  cleanup(): void;
-}
-```
+* **Settlement Blotter**: [`packages/testudo-js/demo/fintech_settlement.html`](https://github.com/aventine-labs/testudo/blob/main/packages/testudo-js/demo/fintech_settlement.html)
+* **DOM Explorer**: [`packages/testudo-js/demo/dom_explorer.html`](https://github.com/aventine-labs/testudo/blob/main/packages/testudo-js/demo/dom_explorer.html)
